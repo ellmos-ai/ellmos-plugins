@@ -51,7 +51,7 @@
     {
       "name": "ellmos-dev-quality",
       "kind": "skills",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "Skills for systematic bug work, section-by-section merges, safe renames and pre-publication checks.",
       "examples": [
         "\"Run a systematic bug sweep over this repository and list the findings by area.\" (bugsweep)",
@@ -104,6 +104,7 @@
       "name": "ellmos-mermaid-lint",
       "kind": "skills",
       "version": "0.1.0",
+      "skills_commit": "1a4e610a",
       "description": "Checks Mermaid blocks in Markdown with the real Mermaid parser and confirms on the GitHub page that they render.",
       "examples": [
         "\"GitHub shows 'Unable to render rich display' in docs/ - find and fix the broken Mermaid diagrams.\" (mermaid-lint)"
@@ -134,7 +135,8 @@
     {
       "name": "ellmos-decision-kit",
       "kind": "skills",
-      "version": "0.2.0",
+      "version": "0.2.1",
+      "skills_commit": "1a4e610a",
       "description": "Skills to prepare, compare, sequence and sign off decisions: options with a clear recommendation, dependency maps and one-piece drafts.",
       "examples": [
         "\"Our clinic app needs authentication: build our own, Auth0 or self-hosted Keycloak? GDPR and EU hosting, about 300 EUR a month, little ops capacity. Decide.\" (decide)",

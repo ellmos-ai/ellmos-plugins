@@ -111,3 +111,63 @@ def test_build_helpers_split_frontmatter_and_directory_types(tmp_path: Path) -> 
     (bad_plugin / "run.sh").write_text("#!/bin/sh\necho hi\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="files the Claude directory refuses"):
         build.check_directory_types(bad_plugin)
+
+
+def test_directory_icon_lives_in_claude_plugin_and_banner_lines_are_dropped(tmp_path: Path) -> None:
+    out = tmp_path / "plug"
+    (out / "assets").mkdir(parents=True)
+    (out / "assets" / "icon.png").write_bytes(b"old")  # leftover of an older build
+    fields = build.directory_fields("ellmos-dev-quality", out)
+    assert fields["icon"] == "./.claude-plugin/icon.png"
+    assert (out / ".claude-plugin" / "icon.png").is_file()
+    assert not (out / "assets").exists()
+
+    src = tmp_path / "skill"
+    (src / "EN").mkdir(parents=True)
+    (src / "SKILL.en.md").write_text("---\nname: demo\ndescription: d\n---\n\nbody\n", encoding="utf-8")
+    (src / "EN" / "README.md").write_text(
+        '# Demo\n\n<img src="../banner.png" width="100%" alt="demo banner">\n\ntext\n', encoding="utf-8")
+    dst = tmp_path / "out" / "demo"
+    build.convert_skill(src, dst, "demo", "note", "ellmos-ai/skills@x:demo")
+    readme = (dst / "EN" / "README.md").read_text(encoding="utf-8")
+    assert "banner" not in readme and "text" in readme
+
+
+def test_built_plugins_have_no_assets_folder_and_no_banner_references() -> None:
+    for plugin in (ROOT / "plugins").iterdir():
+        assert not (plugin / "assets").exists(), f"{plugin.name}: icon belongs in .claude-plugin/"
+        manifest = _load_json(plugin / ".claude-plugin" / "plugin.json")
+        if "icon" in manifest:
+            assert manifest["icon"] == "./.claude-plugin/icon.png"
+            assert (plugin / ".claude-plugin" / "icon.png").is_file()
+        for md in plugin.rglob("*.md"):
+            assert not re.search(r"<img [^>]*banner", md.read_text(encoding="utf-8"), re.I), (
+                f"banner image in {md.relative_to(ROOT)}")
+
+
+def test_skills_at_extracts_the_pinned_commit(tmp_path: Path) -> None:
+    import subprocess
+
+    repo = tmp_path / "skills"
+    skill = repo / "skills" / "x" / "demo"
+    skill.mkdir(parents=True)
+
+    def git(*args: str) -> str:
+        env = ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
+        return subprocess.run(["git", "-C", str(repo), *env, *args], capture_output=True, text=True, check=True).stdout
+
+    git("init", "-q")
+    (skill / "SKILL.md").write_text("old\n", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "old")
+    old = git("rev-parse", "HEAD").strip()
+    (skill / "SKILL.md").write_text("new\n", encoding="utf-8")
+    (skill / "run.py").write_text("print(1)\n", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "new")
+
+    dest = tmp_path / "out"
+    short = build.skills_at(repo, old[:8], ["skills/x/demo"], dest)
+    assert old.startswith(short)
+    assert (dest / "skills" / "x" / "demo" / "SKILL.md").read_text(encoding="utf-8") == "old\n"
+    assert not (dest / "skills" / "x" / "demo" / "run.py").exists()

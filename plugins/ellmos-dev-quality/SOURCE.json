@@ -1,6 +1,6 @@
 {
   "skills_repo": "ellmos-ai/skills",
-  "commit": "1a4e610",
+  "commit": "bbb3b464",
   "skills": [
     {
       "src": "skills/dev/bugsweep"

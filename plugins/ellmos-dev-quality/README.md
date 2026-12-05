@@ -3,7 +3,7 @@
 Skills for systematic bug work, section-by-section merges, safe renames and pre-publication checks.
 
 This plugin bundles skills that are maintained in [ellmos-ai/skills](https://github.com/ellmos-ai/skills) and
-generated into this folder by `tools/build.py` (source commit `1a4e610`). Edit the skills there, not here.
+generated into this folder by `tools/build.py` (source commit `bbb3b464`). Edit the skills there, not here.
 
 ## Skills
 

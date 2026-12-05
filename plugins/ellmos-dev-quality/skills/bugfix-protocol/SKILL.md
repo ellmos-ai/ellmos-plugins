@@ -4,8 +4,8 @@ description: 'Use for ANY bug report or debugging request, before changing code,
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
 metadata:
-  ellmos-source: ellmos-ai/skills@1a4e610:skills/dev/bugfix-protocol
-  ellmos-version: 1.1.0
+  ellmos-source: ellmos-ai/skills@bbb3b464:skills/dev/bugfix-protocol
+  ellmos-version: 1.1.1
   ellmos-category: dev
   ellmos-anthropic-compatible: 'true'
   ellmos-bach-compatible: 'false'
@@ -13,8 +13,7 @@ metadata:
   ellmos-dependencies: '{"tools": [], "services": [], "protocols": [], "python": []}'
 ---
 
-> **English** — Offizielle English-Version / Documento Oficial en English.
-
+> **English** — Official English version of `bugfix-protocol`.
 
 # Bugfix Protocol: Systematic 6-Phase Debugging (English)
 

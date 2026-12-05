@@ -1,10 +1,10 @@
 ---
 name: zipper-merge
-description: 'Zipper merge procedure for high-conflict branch merges: When two divergent branches or a PR and its target branch BOTH carry valuable, seemingly incompatible changes, do not arbitrarily pick one side. Compare section by section using a decision table (Take/Why), commit incrementally, and push only upon completion. Final escalation tier: Rebuild rather than merge — extract intent/functionality and rebuild cleanly.'
+description: Use when reconciling two diverging branches, document versions, or AST trees without losing changes (e.g. 'zipper merge branches', 'reconcile diverging documents', 'interleave changes safely', /reissverschluss-merge). Interleaves non-conflicting sections systematically and highlights structural collisions cleanly. Do NOT use for trivial non-conflicting git merges.
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
 metadata:
-  ellmos-source: ellmos-ai/skills@1a4e610:skills/dev/reissverschluss-merge
+  ellmos-source: ellmos-ai/skills@bbb3b464:skills/dev/reissverschluss-merge
   ellmos-version: 1.0.0
   ellmos-anthropic-compatible: 'true'
   ellmos-bach-compatible: 'true'
