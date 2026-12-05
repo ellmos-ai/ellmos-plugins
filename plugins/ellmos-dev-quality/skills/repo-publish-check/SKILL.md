@@ -1,11 +1,11 @@
 ---
 name: repo-publish-check
-description: User-neutral repository review before publication or during a later public re-check. Covers privacy, secrets, licenses, third-party content, documentation, and approval status without publishing the repository itself.
+description: Use when auditing a git repository prior to public release or publishing to ensure compliance and zero leaks (e.g. 'check repo before publishing', 'pre-publish audit', 'verify release readiness', /repo-publish-check). Checks privacy boundaries, secrets, licenses, third-party attribution, and documentation state read-only. Do NOT use for performing the actual git push or release (use dev/github-repo-care).
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
 metadata:
-  ellmos-source: ellmos-ai/skills@1a4e610:skills/dev/repo-publish-check
-  ellmos-version: 1.6.0
+  ellmos-source: ellmos-ai/skills@bbb3b464:skills/dev/repo-publish-check
+  ellmos-version: 1.7.1
   ellmos-category: dev
   ellmos-anthropic-compatible: 'true'
   ellmos-bach-compatible: 'false'
@@ -63,12 +63,16 @@ as license attribution, a privacy notice, or a more accurate description.
    - **Mandatory banner check before public switch:**
      * Check if a banner already exists (`assets/banner*` or root `banner.*`) and
        is embedded in `README.md`.
-     * If missing: mandatory generation BEFORE publishing!
-     * Generation route: Antigravity / Gemini (`generate_image` or agy CLI --
-       default rule: banner/artwork to agy), fallback: Codex.
-     * Place under `assets/banner.png` (or `banner.svg`); verify file existence and
-       size on disk directly (never rely solely on model success output).
+     * If missing: report it as a finding and recommend that the owner supplies one.
+       This skill does not generate images and names no generation route; publishing
+       waits for the owner's banner or for the owner's explicit decision to publish
+       without one.
+     * If a banner exists: place it under `assets/banner.png` (or `banner.svg`) and
+       verify file existence and size on disk directly.
      * Embed centered at the top of `README.md`.
+   - **LLM installation aid & copy prompt (public gate standard):**
+     * Check that `llms.txt` (and/or `SKILL.md`/`AGENTS.md`) contains a machine-readable installation aid (prerequisites, install command, verification command, minimal example).
+     * Check that `README.md` has a section `Mit deinem LLM installieren / Install with your LLM` with a copyable, safe installation prompt in a fenced code block (` ```text `) (no unvetted `curl|sh` pipes, isolated environment, reference to `llms.txt` and `SKILL.md`).
 8. **Conclude and visual inspection:**
    - Actively open banner, logo, and web views (such as repo landing page or org
      profile) for the user's visual check (`Invoke-Item` / `Start-Process msedge`).
@@ -93,7 +97,7 @@ Once visibility has been switched to `public`, execute the following post-publis
    - Submit via branch and PR against `<org>/.github` (see `github-repo-care` step 14).
 
 3. **Star own repository:**
-   - Verify and star the new public repo for the account (`.GITHUBBOT/run.py --self-star --repo <org>/<name>` or `gh api`). See `github-repo-care` step 14.
+   - Verify and star the new public repo for the account (`--self-star --repo <org>/<name>` of your repo-care bot, or `gh api`). See `github-repo-care` step 14.
 
 ## Existing public repositories
 

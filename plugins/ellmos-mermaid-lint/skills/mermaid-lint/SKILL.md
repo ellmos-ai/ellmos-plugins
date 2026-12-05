@@ -4,7 +4,7 @@ description: Finds and fixes Mermaid diagrams that GitHub refuses to render ("Un
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. Needs node and git and installs its npm dependencies (mermaid, jsdom, playwright-core) when run, so it is offered in this marketplace only and not in the Claude directory.
 metadata:
-  ellmos-source: ellmos-ai/skills@1a4e610:skills/dev/mermaid-lint
+  ellmos-source: ellmos-ai/skills@1a4e610a:skills/dev/mermaid-lint
   ellmos-version: 1.0.0
   ellmos-category: dev
   ellmos-anthropic-compatible: 'true'

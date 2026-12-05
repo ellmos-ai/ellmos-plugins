@@ -4,8 +4,8 @@ description: Systematic bug sweep with a codebase-scaled target value, doubling 
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
 metadata:
-  ellmos-source: ellmos-ai/skills@1a4e610:skills/dev/bugsweep
-  ellmos-version: 1.1.0
+  ellmos-source: ellmos-ai/skills@bbb3b464:skills/dev/bugsweep
+  ellmos-version: 1.1.1
   ellmos-category: dev
   ellmos-anthropic-compatible: 'true'
   ellmos-bach-compatible: 'true'
@@ -13,8 +13,7 @@ metadata:
   ellmos-dependencies: '{"tools": [], "services": [], "protocols": ["bugfix-protocol"], "python": []}'
 ---
 
-> **English** — Offizielle English-Version / Documento Oficial en English.
-
+> **English** — Official English version of `bugsweep`.
 
 # /bugsweep — Systematic Bug-Sweep Workflow (English)
 
@@ -164,6 +163,9 @@ Once counter >= target AND any_bug_found:
 ---
 
 ## Changelog
+
+### 1.1.1 (2026-11-22)
+- Language notice corrected
 
 ### 1.1.0 (2026-06-13)
 - Backported the model rule for step B (from the local skill installation, state 2026-06-11): newer model classes self-verify via tests + a real smoke run, no external review needed; protocol field "Review verdict" extended accordingly

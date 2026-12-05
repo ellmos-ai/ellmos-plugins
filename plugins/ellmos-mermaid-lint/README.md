@@ -3,7 +3,7 @@
 Checks Mermaid blocks in Markdown with the real Mermaid parser and confirms on the GitHub page that they render.
 
 This plugin bundles skills that are maintained in [ellmos-ai/skills](https://github.com/ellmos-ai/skills) and
-generated into this folder by `tools/build.py` (source commit `1a4e610`). Edit the skills there, not here.
+generated into this folder by `tools/build.py` (source commit `1a4e610a`). Edit the skills there, not here.
 
 ## Skills
 

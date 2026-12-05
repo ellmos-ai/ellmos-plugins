@@ -1,7 +1,7 @@
 {
   "name": "ellmos-dev-quality",
   "description": "Skills for systematic bug work, section-by-section merges, safe renames and pre-publication checks.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "author": {
     "name": "ellmos-ai"
   },
@@ -15,7 +15,7 @@
     "refactoring",
     "quality"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/ellmos-ai/ellmos-plugins/tree/main/plugins/ellmos-dev-quality",
   "supportUrl": "https://ellmos-ai.github.io/plugins.html#support",
   "privacyPolicyUrl": "https://ellmos-ai.github.io/plugins.html#privacy"

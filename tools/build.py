@@ -11,11 +11,14 @@ Usage: python tools/build.py [--skills-repo PATH]   (default: $SKILLS_REPO or ..
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
+import tarfile
+import tempfile
 from pathlib import Path
 
 import yaml
@@ -30,14 +33,16 @@ PAGE = "https://ellmos-ai.github.io/plugins.html"
 
 
 def directory_fields(name: str, out: Path) -> dict:
-    """Claude plugin directory fields; the icon is copied from assets/icons/<name>.png when present."""
+    """Claude plugin directory fields; the icon is copied from assets/icons/<name>.png to .claude-plugin/icon.png (the
+    only place the directory accepts it) when present. A leftover assets/ folder of an older build is removed."""
     fields = {"documentationUrl": f"https://github.com/ellmos-ai/ellmos-plugins/tree/main/plugins/{name}",
               "supportUrl": f"{PAGE}#support", "privacyPolicyUrl": f"{PAGE}#privacy"}
     icon = ROOT / "assets" / "icons" / f"{name}.png"
     if icon.is_file():
-        (out / "assets").mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(icon, out / "assets" / "icon.png")
-        fields = {"icon": "./assets/icon.png", **fields}
+        (out / ".claude-plugin").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(icon, out / ".claude-plugin" / "icon.png")
+        fields = {"icon": "./.claude-plugin/icon.png", **fields}
+    shutil.rmtree(out / "assets", ignore_errors=True)
     return fields
 
 
@@ -81,6 +86,12 @@ def convert_skill(src: Path, dst: Path, name: str, compat_note: str, source_ref:
         target = dst / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(item, target)
+        if item.suffix.lower() == ".md" and item.name.lower().startswith("readme"):
+            # the banner file is left out of the plugin, so the line that embeds it goes too
+            lines = target.read_text(encoding="utf-8").split("\n")
+            kept = [line for line in lines if not BANNER_LINE.match(line)]
+            if len(kept) != len(lines):
+                write(target, "\n".join(kept))
     write(dst / "SKILL.md", "---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True, width=1000)
           + "---\n\n" + body)
 
@@ -90,8 +101,32 @@ def compat_section(entry: dict) -> str:
     return f"## Compatibility\n\n| Platform | Status |\n|---|---|\n{rows}\n\n{entry.get('compatibility_note', '')}\n"
 
 
+def skills_at(skills_repo: Path, pin: str, paths: list[str], dest: Path) -> str:
+    """Extract the skill folders as they were at commit `pin` (catalog key "skills_commit"); returns the short sha.
+
+    A plugin pinned this way keeps its content while other plugins follow the current skills repo. Used for
+    ellmos-decision-kit: newer decision-draw and decision-briefing ship scripts and templates the directory refuses."""
+    archive = subprocess.run(["git", "-C", str(skills_repo), "archive", "--format=tar", pin, *paths],
+                             capture_output=True, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        tar.extractall(dest, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
+    return subprocess.run(["git", "-C", str(skills_repo), "rev-parse", "--short", pin],
+                          capture_output=True, text=True, check=True).stdout.strip()
+
+
 def build_skill_plugin(entry: dict, skills_repo: Path, commit: str) -> None:
     out = ROOT / "plugins" / entry["name"]
+    if entry.get("skills_commit"):
+        pinned = Path(tempfile.mkdtemp(prefix="ellmos-skills-"))
+        try:
+            commit = skills_at(skills_repo, entry["skills_commit"], [s["src"] for s in entry["skills"]], pinned)
+            return _build_skill_plugin(entry, pinned, commit, out)
+        finally:
+            shutil.rmtree(pinned, ignore_errors=True)
+    _build_skill_plugin(entry, skills_repo, commit, out)
+
+
+def _build_skill_plugin(entry: dict, skills_repo: Path, commit: str, out: Path) -> None:
     skills_out = out / "skills"
     if skills_out.exists():
         shutil.rmtree(skills_out)

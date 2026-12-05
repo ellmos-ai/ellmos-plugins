@@ -1,7 +1,7 @@
 {
   "name": "ellmos-decision-kit",
   "description": "Skills to prepare, compare, sequence and sign off decisions: options with a clear recommendation, dependency maps and one-piece drafts.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "ellmos-ai"
   },
@@ -14,7 +14,7 @@
     "briefing",
     "tradeoffs"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/ellmos-ai/ellmos-plugins/tree/main/plugins/ellmos-decision-kit",
   "supportUrl": "https://ellmos-ai.github.io/plugins.html#support",
   "privacyPolicyUrl": "https://ellmos-ai.github.io/plugins.html#privacy"
