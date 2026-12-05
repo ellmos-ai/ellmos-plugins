@@ -60,7 +60,7 @@ Sicherheitskritische Plugins, die Dateizugriffe und Git-Befehle abfangen (wie `e
 veränderlichen Branches schweben. In `catalog.json` und `.claude-plugin/marketplace.json` sind diese Plugins sowohl auf
 eine explizite Tag-Referenz als auch auf den exakten Commit-SHA gepinnt:
 
-- **Aktueller Pin:** `ellmos-lock-master` ist auf `ref: "v1.9.0"` (`sha: "d11333eaba683a84491d29018b31ef7cfe966ed9"`) gepinnt.
+- **Aktueller Pin:** `ellmos-lock-master` ist auf `ref: "v1.11.0"` (`sha: "a01129ccd7e232df32e309b539171e0144330102"`) gepinnt.
 
 ### Verbindlicher Prozess für Pin-Updates
 
