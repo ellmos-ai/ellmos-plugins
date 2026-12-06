@@ -105,8 +105,8 @@
 
       <!-- Marketplace CLI Command Badge -->
       <g transform="translate(40, 185)">
-        <rect width="180" height="20" rx="4" fill="#0f172a" stroke="#6366f1" stroke-width="1"/>
-        <text x="12" y="14" class="font-mono" font-size="7.5" font-weight="700" fill="#10b981">/plugin marketplace add ellmos-ai</text>
+        <rect width="252" height="20" rx="4" fill="#0f172a" stroke="#6366f1" stroke-width="1"/>
+        <text x="12" y="14" class="font-mono" font-size="7.5" font-weight="700" fill="#10b981">/plugin marketplace add open201miles/201miles-plugins</text>
       </g>
     </g>
     
@@ -118,12 +118,12 @@
   <g transform="translate(360, 0)">
     <!-- Top Category Badge -->
     <g transform="translate(0, 48)">
-      <rect width="294.40000000000003" height="24" rx="5" fill="#6366f1" fill-opacity="0.14" stroke="#6366f1" stroke-width="1"/>
-      <text x="12" y="16" class="font-mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#6366f1">ELLMOS-AI // ECOSYSTEM // MARKETPLACE</text>
+      <rect width="279.4" height="24" rx="5" fill="#6366f1" fill-opacity="0.14" stroke="#6366f1" stroke-width="1"/>
+      <text x="12" y="16" class="font-mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#6366f1">MILE201 // ECOSYSTEM // MARKETPLACE</text>
     </g>
 
     <!-- Repository Title -->
-    <text x="0" y="122" class="font-sans" font-size="44" font-weight="800" letter-spacing="-1" fill="url(#title-grad)">ellmos-plugins</text>
+    <text x="0" y="122" class="font-sans" font-size="44" font-weight="800" letter-spacing="-1" fill="url(#title-grad)">201miles-plugins</text>
 
     <!-- English Subtitle / Tagline -->
     <text x="0" y="158" class="font-sans" font-size="17" font-weight="500" fill="#94a3b8">Plugin Marketplace for Mixed Agent Teams &amp; Workflow Gates</text>
