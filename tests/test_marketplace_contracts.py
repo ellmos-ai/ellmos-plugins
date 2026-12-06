@@ -45,7 +45,7 @@ def test_security_pin_governance_ellmos_lock_master() -> None:
     for entry in (cat_lock, mkt_lock):
         src = entry["source"]
         assert src["source"] == "github"
-        assert src["repo"] == "ellmos-ai/lock-master"
+        assert src["repo"] == "open201miles/lock-master"
         assert src["ref"].startswith("v")
         assert re.fullmatch(r"[0-9a-f]{40}", src["sha"])
 
@@ -128,7 +128,7 @@ def test_directory_icon_lives_in_claude_plugin_and_banner_lines_are_dropped(tmp_
     (src / "EN" / "README.md").write_text(
         '# Demo\n\n<img src="../banner.png" width="100%" alt="demo banner">\n\ntext\n', encoding="utf-8")
     dst = tmp_path / "out" / "demo"
-    build.convert_skill(src, dst, "demo", "note", "ellmos-ai/skills@x:demo")
+    build.convert_skill(src, dst, "demo", "note", "open201miles/skills@x:demo")
     readme = (dst / "EN" / "README.md").read_text(encoding="utf-8")
     assert "banner" not in readme and "text" in readme
 

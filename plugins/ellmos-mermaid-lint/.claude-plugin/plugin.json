@@ -6,8 +6,8 @@
     "name": "ellmos-ai"
   },
   "license": "MIT",
-  "homepage": "https://github.com/ellmos-ai/ellmos-plugins",
-  "repository": "https://github.com/ellmos-ai/ellmos-plugins",
+  "homepage": "https://github.com/open201miles/201miles-plugins",
+  "repository": "https://github.com/open201miles/201miles-plugins",
   "keywords": [
     "mermaid",
     "markdown",
@@ -15,7 +15,7 @@
     "github",
     "quality"
   ],
-  "documentationUrl": "https://github.com/ellmos-ai/ellmos-plugins/tree/main/plugins/ellmos-mermaid-lint",
+  "documentationUrl": "https://github.com/open201miles/201miles-plugins/tree/main/plugins/ellmos-mermaid-lint",
   "supportUrl": "https://ellmos-ai.github.io/plugins.html#support",
   "privacyPolicyUrl": "https://ellmos-ai.github.io/plugins.html#privacy"
 }

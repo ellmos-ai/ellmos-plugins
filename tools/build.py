@@ -1,6 +1,6 @@
 """Builds the ellmos marketplace from catalog.json.
 
-- Skill plugins (kind "skills") are generated from a local clone of ellmos-ai/skills: the English SKILL.en.md becomes
+- Skill plugins (kind "skills") are generated from a local clone of open201miles/skills: the English SKILL.en.md becomes
   SKILL.md, the frontmatter is reduced to the Agent Skills fields (name, description, license, compatibility,
   metadata), banners and other language variants are left out. Nothing in plugins/ is edited by hand.
 - External plugins (kind "external") are only listed with their source.
@@ -35,7 +35,7 @@ PAGE = "https://ellmos-ai.github.io/plugins.html"
 def directory_fields(name: str, out: Path) -> dict:
     """Claude plugin directory fields; the icon is copied from assets/icons/<name>.png to .claude-plugin/icon.png (the
     only place the directory accepts it) when present. A leftover assets/ folder of an older build is removed."""
-    fields = {"documentationUrl": f"https://github.com/ellmos-ai/ellmos-plugins/tree/main/plugins/{name}",
+    fields = {"documentationUrl": f"https://github.com/open201miles/201miles-plugins/tree/main/plugins/{name}",
               "supportUrl": f"{PAGE}#support", "privacyPolicyUrl": f"{PAGE}#privacy"}
     icon = ROOT / "assets" / "icons" / f"{name}.png"
     if icon.is_file():
@@ -135,12 +135,12 @@ def _build_skill_plugin(entry: dict, skills_repo: Path, commit: str, out: Path) 
         src = skills_repo / skill["src"]
         name = skill.get("name") or src.name
         convert_skill(src, skills_out / name, name, entry["compatibility_note"],
-                      f"ellmos-ai/skills@{commit}:{skill['src']}", tuple(skill.get("exclude", ())))
+                      f"open201miles/skills@{commit}:{skill['src']}", tuple(skill.get("exclude", ())))
         names.append(name)
     manifest = {"name": entry["name"], "description": entry["description"], "version": entry["version"],
                 "author": {"name": "ellmos-ai"}, "license": "MIT",
-                "homepage": "https://github.com/ellmos-ai/ellmos-plugins",
-                "repository": "https://github.com/ellmos-ai/ellmos-plugins", "keywords": entry["keywords"],
+                "homepage": "https://github.com/open201miles/201miles-plugins",
+                "repository": "https://github.com/open201miles/201miles-plugins", "keywords": entry["keywords"],
                 **directory_fields(entry["name"], out)}
     write(out / ".claude-plugin" / "plugin.json", json.dumps(manifest, indent=2) + "\n")
     skill_list = "\n".join(f"- `{n}`" for n in names)
@@ -149,7 +149,7 @@ def _build_skill_plugin(entry: dict, skills_repo: Path, commit: str, out: Path) 
 
 {entry['description']}
 
-This plugin bundles skills that are maintained in [ellmos-ai/skills](https://github.com/ellmos-ai/skills) and
+This plugin bundles skills that are maintained in [open201miles/skills](https://github.com/open201miles/skills) and
 generated into this folder by `tools/build.py` (source commit `{commit}`). Edit the skills there, not here.
 
 ## Skills
@@ -162,7 +162,7 @@ generated into this folder by `tools/build.py` (source commit `{commit}`). Edit 
 ## Install
 
 ```
-/plugin marketplace add ellmos-ai/ellmos-plugins
+/plugin marketplace add open201miles/201miles-plugins
 /plugin install {entry['name']}@ellmos
 ```
 
@@ -177,7 +177,7 @@ command it describes; nothing is sent anywhere by the plugin itself. Privacy and
 MIT
 """)
     shutil.copy2(ROOT / "LICENSE", out / "LICENSE")
-    write(out / "SOURCE.json", json.dumps({"skills_repo": "ellmos-ai/skills", "commit": commit,
+    write(out / "SOURCE.json", json.dumps({"skills_repo": "open201miles/skills", "commit": commit,
                                            "skills": entry["skills"]}, indent=2) + "\n")
     if not str(entry.get("compatibility", {}).get("claude_directory", "")).startswith("not submitted"):
         check_directory_types(out)
@@ -220,7 +220,7 @@ def build_mcp_plugin(entry: dict) -> None:
 ## Install
 
 ```
-/plugin marketplace add ellmos-ai/ellmos-plugins
+/plugin marketplace add open201miles/201miles-plugins
 /plugin install {entry['name']}@ellmos
 ```
 

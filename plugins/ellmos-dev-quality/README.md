@@ -2,7 +2,7 @@
 
 Skills for systematic bug work, section-by-section merges, safe renames and pre-publication checks.
 
-This plugin bundles skills that are maintained in [ellmos-ai/skills](https://github.com/ellmos-ai/skills) and
+This plugin bundles skills that are maintained in [open201miles/skills](https://github.com/open201miles/skills) and
 generated into this folder by `tools/build.py` (source commit `bbb3b464`). Edit the skills there, not here.
 
 ## Skills
@@ -23,7 +23,7 @@ generated into this folder by `tools/build.py` (source commit `bbb3b464`). Edit 
 ## Install
 
 ```
-/plugin marketplace add ellmos-ai/ellmos-plugins
+/plugin marketplace add open201miles/201miles-plugins
 /plugin install ellmos-dev-quality@ellmos
 ```
 

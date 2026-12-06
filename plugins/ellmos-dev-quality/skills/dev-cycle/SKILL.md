@@ -4,7 +4,7 @@ description: Use when implementing software features through an iterative, struc
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
 metadata:
-  ellmos-source: ellmos-ai/skills@bbb3b464:skills/dev/dev-cycle
+  ellmos-source: open201miles/skills@bbb3b464:skills/dev/dev-cycle
   ellmos-version: 1.3.0
   ellmos-category: dev
   ellmos-anthropic-compatible: 'true'

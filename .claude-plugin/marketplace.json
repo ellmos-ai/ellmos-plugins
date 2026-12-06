@@ -9,7 +9,7 @@
       "name": "ellmos-lock-master",
       "source": {
         "source": "github",
-        "repo": "ellmos-ai/lock-master",
+        "repo": "open201miles/lock-master",
         "ref": "v1.11.0",
         "sha": "a01129ccd7e232df32e309b539171e0144330102"
       },
@@ -19,7 +19,7 @@
       "name": "workflowhooker",
       "source": {
         "source": "github",
-        "repo": "ellmos-ai/workflowhooker"
+        "repo": "open201miles/workflowhooker"
       },
       "description": "Workflow gates that measure the project state: closing gate with one rework round, drift and scope warnings."
     },

@@ -4,7 +4,7 @@ description: Use when renaming or moving files, modules, or directories without 
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
 metadata:
-  ellmos-source: ellmos-ai/skills@bbb3b464:skills/dev/migrate-rename
+  ellmos-source: open201miles/skills@bbb3b464:skills/dev/migrate-rename
   ellmos-version: 1.0.1
   ellmos-category: dev
   ellmos-anthropic-compatible: 'true'
