@@ -6,7 +6,7 @@
 
 **Sprache:** [English](README.md) | **Deutsch**
 
-[![CI](https://github.com/ellmos-ai/ellmos-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-plugins/actions/workflows/ci.yml)
+[![CI](https://github.com/open201miles/201miles-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/201miles-plugins/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/Tests-12%20bestanden-brightgreen)](#aufbau-des-repositorys)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-blue.svg)](LICENSE)
 [![Claude Code Marktplatz](https://img.shields.io/badge/Claude%20Code-Marketplace-blueviolet)](#ellmos-plugins)
@@ -17,14 +17,14 @@ Der **ellmos** Claude-Code-Plugin-Marktplatz: Plugins aus dem ellmos-Ökosystem 
 Workflow-Gates und wiederverwendbare Skills.
 
 ```
-/plugin marketplace add ellmos-ai/ellmos-plugins
+/plugin marketplace add open201miles/201miles-plugins
 /plugin install <plugin>@ellmos
 ```
 
 | Plugin | Aufgabe | Speicherort |
 |---|---|---|
-| `ellmos-lock-master` | Dateibasierte Sperren für gemischte Agenten-Teams; Hooks blockieren Edits und Pushes bei fremdem Lock | [ellmos-ai/lock-master](https://github.com/ellmos-ai/lock-master) |
-| `workflowhooker` | Abschluss-Gate mit einer Nachbesserungsrunde, Drift- und Scope-Warnungen | [ellmos-ai/workflowhooker](https://github.com/ellmos-ai/workflowhooker) |
+| `ellmos-lock-master` | Dateibasierte Sperren für gemischte Agenten-Teams; Hooks blockieren Edits und Pushes bei fremdem Lock | [open201miles/lock-master](https://github.com/open201miles/lock-master) |
+| `workflowhooker` | Abschluss-Gate mit einer Nachbesserungsrunde, Drift- und Scope-Warnungen | [open201miles/workflowhooker](https://github.com/open201miles/workflowhooker) |
 | `ellmos-dev-quality` | Bug-Sweeps, Bugfix-Protokoll, Reißverschluss-Merges, Vorveröffentlichungs-Checks, Umbenennungen, Dev-Cycle | `plugins/ellmos-dev-quality` (generiert) |
 | `ellmos-mermaid-lint` | Prüft Mermaid-Blöcke mit dem echten Parser und bestätigt das GitHub-Rendering (installiert npm-Pakete, daher nur Marktplatz) | `plugins/ellmos-mermaid-lint` (generiert) |
 | `ellmos-decision-kit` | Entscheiden, Entscheidungs-Briefings, Decision Shots, Abhängigkeitspfade, Entwurfs-Skizzen | `plugins/ellmos-decision-kit` (generiert) |
@@ -34,13 +34,13 @@ Workflow-Gates und wiederverwendbare Skills.
 Kopiere diesen Prompt in Claude Code oder einen anderen Coding-Agenten, um den Marktplatz hinzuzufügen und zu prüfen:
 
 ```text
-Lies https://raw.githubusercontent.com/ellmos-ai/ellmos-plugins/main/llms.txt und https://raw.githubusercontent.com/ellmos-ai/ellmos-plugins/main/SKILL.md und führe mich durch das Hinzufügen des Claude-Code-Marktplatzes ellmos-ai/ellmos-plugins sowie die Installation der gewünschten Plugins.
+Lies https://raw.githubusercontent.com/open201miles/201miles-plugins/main/llms.txt und https://raw.githubusercontent.com/open201miles/201miles-plugins/main/SKILL.md und führe mich durch das Hinzufügen des Claude-Code-Marktplatzes open201miles/201miles-plugins sowie die Installation der gewünschten Plugins.
 ```
 
 ## Aufbau des Repositorys
 
 - `catalog.json` ist die alleinige Quelle: jedes Plugin, seine Beschreibung, Schlüsselwörter und Kompatibilität.
-- `tools/build.py` generiert die Skill-Plugins aus [ellmos-ai/skills](https://github.com/ellmos-ai/skills)
+- `tools/build.py` generiert die Skill-Plugins aus [open201miles/skills](https://github.com/open201miles/skills)
   (englisches `SKILL.en.md` → `SKILL.md`, Frontmatter auf Agent-Skills-Felder reduziert, Banner entfernt) und schreibt
   `.claude-plugin/marketplace.json`. Plugins mit eigenem Code bleiben in ihrem eigenen Repository und werden hier nur
   gelistet. Bearbeite `plugins/` niemals von Hand; ändere das Skills-Repository oder `catalog.json` und führe
@@ -69,7 +69,7 @@ Ein Pin-Update für ein Sicherheits-Plugin erfordert ein striktes 5-stufiges Gat
 1. **Annotierten Tag verifizieren:** Upstream-Tag-Objekt prüfen (z. B. `git cat-file -t <tag>`). Der Tag muss annotiert sein und exakt auf den Ziel-Commit-SHA zeigen.
 2. **Adversarial Probe & Live-Abnahme Stufe A (`--plugin-dir`):** Tag in einem isolierten Verzeichnis auschecken und die Hooks über frische `claude -p`-Läufe mit `--plugin-dir <checkout>` gegen die vollständige adversariale Testmatrix prüfen. Während Stufe A niemals Marktplatz-Updates ausführen.
 3. **Katalog-Update & Manifest-Regenerierung:** `ref` und `sha` in `catalog.json` aktualisieren, `python tools/build.py` ausführen und mit `claude plugin validate .` prüfen, ob `.claude-plugin/marketplace.json` gültig ist.
-4. **Pull Request & unabhängiges Review:** Pull Request auf `ellmos-ai/ellmos-plugins` erstellen. Das Review muss durch eine unabhängige Modellinstanz oder einen Operator erfolgen.
+4. **Pull Request & unabhängiges Review:** Pull Request auf `open201miles/201miles-plugins` erstellen. Das Review muss durch eine unabhängige Modellinstanz oder einen Operator erfolgen.
 5. **Live-Abnahme Stufe B (Live-Marktplatzpfad):** Erst nach Merge und Nutzerfreigabe den echten Update-Pfad ausführen (`claude plugin marketplace update ellmos`, danach `claude plugin update ellmos-lock-master@ellmos`) und Laufzeitstatus sowie Cache-Pfad in einer sauberen Session prüfen.
 
 ## Kompatibilität

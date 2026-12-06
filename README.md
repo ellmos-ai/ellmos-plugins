@@ -6,7 +6,7 @@
 
 **Language:** **English** | [Deutsch](README_de.md)
 
-[![CI](https://github.com/ellmos-ai/ellmos-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-plugins/actions/workflows/ci.yml)
+[![CI](https://github.com/open201miles/201miles-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/201miles-plugins/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-12%20passed-brightgreen)](#how-this-repository-is-built)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Claude Code Marketplace](https://img.shields.io/badge/Claude%20Code-Marketplace-blueviolet)](#ellmos-plugins)
@@ -17,14 +17,14 @@ The **ellmos** Claude Code plugin marketplace: plugins from the ellmos ecosystem
 gates and reusable skills.
 
 ```
-/plugin marketplace add ellmos-ai/ellmos-plugins
+/plugin marketplace add open201miles/201miles-plugins
 /plugin install <plugin>@ellmos
 ```
 
 | Plugin | What it does | Where it lives |
 |---|---|---|
-| `ellmos-lock-master` | File-based locks for mixed agent teams; hooks block edits and pushes a foreign lock covers | [ellmos-ai/lock-master](https://github.com/ellmos-ai/lock-master) |
-| `workflowhooker` | Closing gate with one rework round, drift and scope warnings | [ellmos-ai/workflowhooker](https://github.com/ellmos-ai/workflowhooker) |
+| `ellmos-lock-master` | File-based locks for mixed agent teams; hooks block edits and pushes a foreign lock covers | [open201miles/lock-master](https://github.com/open201miles/lock-master) |
+| `workflowhooker` | Closing gate with one rework round, drift and scope warnings | [open201miles/workflowhooker](https://github.com/open201miles/workflowhooker) |
 | `ellmos-dev-quality` | Bug sweeps, bug-fix protocol, zipper merges, pre-publication checks, renames, dev cycle | `plugins/ellmos-dev-quality` (generated) |
 | `ellmos-mermaid-lint` | Mermaid blocks checked with the real parser and confirmed on the GitHub page (installs npm packages, so marketplace only) | `plugins/ellmos-mermaid-lint` (generated) |
 | `ellmos-decision-kit` | Decide, decision briefings, decision shots, dependency paths, one-piece drafts | `plugins/ellmos-decision-kit` (generated) |
@@ -34,13 +34,13 @@ gates and reusable skills.
 Copy this prompt into Claude Code or another coding agent to add and verify the marketplace:
 
 ```text
-Read https://raw.githubusercontent.com/ellmos-ai/ellmos-plugins/main/llms.txt and https://raw.githubusercontent.com/ellmos-ai/ellmos-plugins/main/SKILL.md, then guide me through adding the ellmos-ai/ellmos-plugins Claude Code marketplace and installing the plugins I need.
+Read https://raw.githubusercontent.com/open201miles/201miles-plugins/main/llms.txt and https://raw.githubusercontent.com/open201miles/201miles-plugins/main/SKILL.md, then guide me through adding the open201miles/201miles-plugins Claude Code marketplace and installing the plugins I need.
 ```
 
 ## How this repository is built
 
 - `catalog.json` is the single source: every plugin, its description, keywords and compatibility.
-- `tools/build.py` generates the skill plugins from [ellmos-ai/skills](https://github.com/ellmos-ai/skills)
+- `tools/build.py` generates the skill plugins from [open201miles/skills](https://github.com/open201miles/skills)
   (English `SKILL.en.md` → `SKILL.md`, frontmatter reduced to the Agent Skills fields, banners left out) and writes
   `.claude-plugin/marketplace.json`. Plugins with their own code stay in their own repository and are only listed
   here. Do not edit `plugins/` by hand; change the skills repository or the catalog and run
@@ -67,7 +67,7 @@ Bumping a pin for a security plugin requires a strict 5-step gate before adoptio
 1. **Verify Annotated Tag:** Inspect the upstream tag object (e.g. `git cat-file -t <tag>`). The tag must be annotated and point to the exact target commit SHA.
 2. **Adversarial Probe & Live Acceptance Stage A (`--plugin-dir`):** Check out the tag in an isolated directory and validate its hooks using fresh `claude -p` runs with `--plugin-dir <checkout>` against the full adversarial test matrix (e.g. foreign lock denial on push/edit across all syntax forms, own lock allowance, worker-owner subagent ID resolution, and differential comparison against the previous version). Never execute marketplace updates during Stage A.
 3. **Catalog Update & Manifest Regeneration:** Update `ref` and `sha` for the plugin in `catalog.json`, run `python tools/build.py`, and run `claude plugin validate .` to verify that the generated `.claude-plugin/marketplace.json` is valid.
-4. **Pull Request & Independent Review:** Submit a pull request on `ellmos-ai/ellmos-plugins`. Review must be performed by an independent model instance or operator.
+4. **Pull Request & Independent Review:** Submit a pull request on `open201miles/201miles-plugins`. Review must be performed by an independent model instance or operator.
 5. **Live Acceptance Stage B (Live Marketplace Path):** Only after merge and user sign-off, execute the real update path (`claude plugin marketplace update ellmos` followed by `claude plugin update ellmos-lock-master@ellmos`). Verify the runtime status and cache path in a clean session.
 
 ## Compatibility

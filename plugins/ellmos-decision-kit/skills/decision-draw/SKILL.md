@@ -4,7 +4,7 @@ description: Condenses bundled pending decisions into ONE cohesive, prose-based 
 license: MIT
 compatibility: Agent Skills format, text only, no scripts or network access.
 metadata:
-  ellmos-source: ellmos-ai/skills@1a4e610a:skills/utilities/decision-draw
+  ellmos-source: open201miles/skills@1a4e610a:skills/utilities/decision-draw
   ellmos-version: 1.0.1
   ellmos-category: utilities
   ellmos-anthropic-compatible: 'true'

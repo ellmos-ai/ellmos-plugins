@@ -2,7 +2,7 @@
 
 Skills to prepare, compare, sequence and sign off decisions: options with a clear recommendation, dependency maps and one-piece drafts.
 
-This plugin bundles skills that are maintained in [ellmos-ai/skills](https://github.com/ellmos-ai/skills) and
+This plugin bundles skills that are maintained in [open201miles/skills](https://github.com/open201miles/skills) and
 generated into this folder by `tools/build.py` (source commit `1a4e610a`). Edit the skills there, not here.
 
 ## Skills
@@ -22,7 +22,7 @@ generated into this folder by `tools/build.py` (source commit `1a4e610a`). Edit 
 ## Install
 
 ```
-/plugin marketplace add ellmos-ai/ellmos-plugins
+/plugin marketplace add open201miles/201miles-plugins
 /plugin install ellmos-decision-kit@ellmos
 ```
 

@@ -4,7 +4,7 @@ description: Use when auditing a git repository prior to public release or publi
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
 metadata:
-  ellmos-source: ellmos-ai/skills@bbb3b464:skills/dev/repo-publish-check
+  ellmos-source: open201miles/skills@bbb3b464:skills/dev/repo-publish-check
   ellmos-version: 1.7.1
   ellmos-category: dev
   ellmos-anthropic-compatible: 'true'

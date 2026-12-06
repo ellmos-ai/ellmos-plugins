@@ -4,7 +4,7 @@ description: Use when reconciling two diverging branches, document versions, or 
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
 metadata:
-  ellmos-source: ellmos-ai/skills@bbb3b464:skills/dev/reissverschluss-merge
+  ellmos-source: open201miles/skills@bbb3b464:skills/dev/reissverschluss-merge
   ellmos-version: 1.0.0
   ellmos-anthropic-compatible: 'true'
   ellmos-bach-compatible: 'true'

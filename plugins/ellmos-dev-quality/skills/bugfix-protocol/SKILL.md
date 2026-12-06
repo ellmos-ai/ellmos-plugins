@@ -4,7 +4,7 @@ description: 'Use for ANY bug report or debugging request, before changing code,
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
 metadata:
-  ellmos-source: ellmos-ai/skills@bbb3b464:skills/dev/bugfix-protocol
+  ellmos-source: open201miles/skills@bbb3b464:skills/dev/bugfix-protocol
   ellmos-version: 1.1.1
   ellmos-category: dev
   ellmos-anthropic-compatible: 'true'

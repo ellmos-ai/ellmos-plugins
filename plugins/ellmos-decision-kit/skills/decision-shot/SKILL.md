@@ -4,7 +4,7 @@ description: 'Extremely short, substantial output FORMAT for ONE decision or gro
 license: MIT
 compatibility: Agent Skills format, text only, no scripts or network access.
 metadata:
-  ellmos-source: ellmos-ai/skills@1a4e610a:skills/utilities/decision-shot
+  ellmos-source: open201miles/skills@1a4e610a:skills/utilities/decision-shot
   ellmos-version: 1.1.0
   ellmos-category: utilities
   ellmos-anthropic-compatible: 'true'

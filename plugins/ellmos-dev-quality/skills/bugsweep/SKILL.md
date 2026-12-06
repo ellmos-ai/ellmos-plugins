@@ -4,7 +4,7 @@ description: Systematic bug sweep with a codebase-scaled target value, doubling 
 license: MIT
 compatibility: Agent Skills format, usable by any Agent Skills client. No package installs.
 metadata:
-  ellmos-source: ellmos-ai/skills@bbb3b464:skills/dev/bugsweep
+  ellmos-source: open201miles/skills@bbb3b464:skills/dev/bugsweep
   ellmos-version: 1.1.1
   ellmos-category: dev
   ellmos-anthropic-compatible: 'true'
